@@ -1,0 +1,25 @@
+# Dados sensíveis da VPN (chaves privadas, certificados)
+openvpn-data/
+
+# Variáveis de ambiente (contém dados reais da infraestrutura)
+.env
+
+# Arquivos de configuração dos clientes (.ovpn)
+*.ovpn
+
+# Logs do Docker
+*.log
+
+# Arquivos temporários
+*.tmp
+*.swp
+*.swo
+*~
+
+# Backups
+*.bak
+*.backup
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
