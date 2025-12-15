@@ -1,93 +1,93 @@
-# 🔒 VPN Corporativa (OpenVPN + Docker)
+# 🔒 Corporate VPN (OpenVPN + Docker)
 
-Este projeto implementa um servidor OpenVPN containerizado para fornecer acesso seguro à rede interna (especificamente ao Banco de Dados) para colaboradores remotos.
+This project implements a containerized OpenVPN server to provide secure access to the internal network (specifically to the Database) for remote employees.
 
-A infraestrutura é baseada em **Docker**, garantindo isolamento, fácil replicação e backup simplificado.
-
----
-
-## 📋 Pré-requisitos
-
-1.  **Docker** e **Docker Compose** instalados no servidor.
-2.  **Porta UDP 1194** liberada no Firewall (AWS Security Group, UFW, etc).
-3.  Permissões de `root` ou `sudo` no servidor.
+The infrastructure is based on **Docker**, ensuring isolation, easy replication, and simplified backup.
 
 ---
 
-## ⚙️ Configuração Inicial
+## 📋 Prerequisites
 
-Antes de rodar, é necessário configurar as variáveis de ambiente. No arquivo `.env.example` configure com seus dados. 
+1.  **Docker** and **Docker Compose** installed on the server.
+2.  **UDP Port 1194** open in the Firewall (AWS Security Group, UFW, etc).
+3.  `root` or `sudo` permissions on the server.
 
 ---
 
-## 🚀 Instalação (Passo a Passo)
+## ⚙️ Initial Setup
 
-1.  **Dê permissão de execução aos scripts:**
+Before running, it is necessary to configure the environment variables. In the `.env.example` file, configure with your data.
+
+---
+
+## 🚀 Installation (Step by Step)
+
+1.  **Give execution permission to scripts:**
     ```bash
     chmod +x *.sh
     ```
 
-2.  **Inicialize as configurações e certificados:**
-    Este comando vai gerar a Autoridade Certificadora (CA).
+2.  **Initialize settings and certificates:**
+    This command will generate the Certificate Authority (CA).
     ```bash
     ./init_vpn.sh
     ```
-    > ⚠️ **Atenção:** Será solicitada uma **Passphrase (senha)** para a CA. Escolha uma senha forte e armazene-a em um cofre de senhas (LastPass, 1Password, Bitwarden). Você precisará dela para criar novos usuários.
+    > ⚠️ **Warning:** You will be asked for a **Passphrase (password)** for the CA. Choose a strong password and store it in a password vault (LastPass, 1Password, Bitwarden). You will need it to create new users.
 
-3.  **Suba o serviço:**
+3.  **Start the service:**
     ```bash
     docker compose up -d
     ```
 
 ---
 
-## 👥 Gerenciamento de Usuários
+## 👥 User Management
 
-Utilize os scripts automatizados para evitar erros manuais.
+Use automated scripts to avoid manual errors.
 
-### Criar um novo usuário
-Gera um certificado e um arquivo de configuração `.ovpn`.
+### Create a new user
+Generates a certificate and a `.ovpn` configuration file.
 
 ```bash
-./create_user.sh nome.sobrenome
+./create_user.sh firstname.lastname
 ```
 
-* **Saída:** Será criado um arquivo `nome.sobrenome.ovpn` na raiz do projeto.
-* **Ação:** Envie este arquivo para o colaborador via canal seguro.
+* **Output:** A file `firstname.lastname.ovpn` will be created in the project root.
+* **Action:** Send this file to the employee via a secure channel.
 
-### Revogar um usuário
+### Revoke a user
 
-Remove o acesso imediatamente (ex: desligamento de funcionário).
+Removes access immediately (e.g., employee termination).
 
 ```bash
-./revoke_user.sh nome.sobrenome
+./revoke_user.sh firstname.lastname
 ```
 
 ---
 
-## 💻 Instruções para o Usuário Final (Cliente)
+## 💻 Instructions for End User (Client)
 
-Para conectar à VPN:
+To connect to the VPN:
 
-1.  **Baixe o cliente OpenVPN Connect:**
+1.  **Download the OpenVPN Connect client:**
     * [Windows / macOS](https://openvpn.net/client/)
     * Linux: `sudo apt install openvpn`
 
-2.  **Importe o arquivo `.ovpn` recebido.**
+2.  **Import the received `.ovpn` file.**
 
-3.  **Conecte-se.**
+3.  **Connect.**
 
-4.  **Acesse o banco de dados utilizando o IP Interno** (da rede `TARGET_SUBNET`), não o IP público.
+4.  **Access the database using the Internal IP** (from the `TARGET_SUBNET` network), not the public IP.
 
 ---
 
-## ⚠️ Backup e Segurança (Para o Admin)
+## ⚠️ Backup and Security (For Admin)
 
-* **DADOS SENSÍVEIS:** A pasta `openvpn-data/` contém as chaves privadas do servidor. Ela nunca deve ser commitada no Git (já está no `.gitignore`).
+* **SENSITIVE DATA:** The `openvpn-data/` folder contains the server's private keys. It should never be committed to Git (already in `.gitignore`).
 
-* **BACKUP:** Configure um backup rotineiro da pasta `openvpn-data/` para um local seguro (S3, Azure Blob, etc). Se perder esta pasta, terá que reconfigurar a VPN e reenviar arquivos para todos os usuários.
+* **BACKUP:** Configure a routine backup of the `openvpn-data/` folder to a secure location (S3, Azure Blob, etc). If you lose this folder, you will have to reconfigure the VPN and resend files to all users.
 
-* **LOGS:** Para monitorar acessos em tempo real:
+* **LOGS:** To monitor access in real time:
     ```bash
     docker compose logs -f
     ```
