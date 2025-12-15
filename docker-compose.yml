@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  openvpn:
+    image: kylemanna/docker-openvpn
+    container_name: ${CONTAINER_NAME}
+    cap_add:
+      - NET_ADMIN
+    ports:
+      # Mapeia a porta definida no .env para a porta interna 1194
+      - "${VPN_PORT}:1194/udp"
+    restart: always
+    volumes:
+      - ./openvpn-data:/etc/openvpn
+    environment:
+      - DEBUG=1
