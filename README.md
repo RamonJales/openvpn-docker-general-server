@@ -1,4 +1,4 @@
-# 🔒 Corporate VPN (OpenVPN + Docker)
+# Corporate VPN (OpenVPN + Docker)
 
 This project implements a containerized OpenVPN server to provide secure access to the internal network (specifically to the Database) for remote employees.
 
@@ -6,7 +6,7 @@ The infrastructure is based on **Docker**, ensuring isolation, easy replication,
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 1.  **Docker** and **Docker Compose** installed on the server.
 2.  **UDP Port 1194** open in the Firewall (AWS Security Group, UFW, etc).
@@ -14,13 +14,13 @@ The infrastructure is based on **Docker**, ensuring isolation, easy replication,
 
 ---
 
-## ⚙️ Initial Setup
+## Initial Setup
 
 Before running, it is necessary to configure the environment variables. In the `.env.example` file, configure with your data.
 
 ---
 
-## 🚀 Installation (Step by Step)
+## Installation (Step by Step)
 
 1.  **Give execution permission to scripts:**
     ```bash
@@ -32,7 +32,7 @@ Before running, it is necessary to configure the environment variables. In the `
     ```bash
     ./init_vpn.sh
     ```
-    > ⚠️ **Warning:** You will be asked for a **Passphrase (password)** for the CA. Choose a strong password and store it in a password vault (LastPass, 1Password, Bitwarden). You will need it to create new users.
+    >  **Warning:** You will be asked for a **Passphrase (password)** for the CA. Choose a strong password and store it in a password vault (LastPass, 1Password, Bitwarden). You will need it to create new users.
 
 3.  **Start the service:**
     ```bash
@@ -41,7 +41,7 @@ Before running, it is necessary to configure the environment variables. In the `
 
 ---
 
-## 👥 User Management
+## User Management
 
 Use automated scripts to avoid manual errors.
 
@@ -65,7 +65,7 @@ Removes access immediately (e.g., employee termination).
 
 ---
 
-## 💻 Instructions for End User (Client)
+## Instructions for End User (Client)
 
 To connect to the VPN:
 
@@ -81,7 +81,7 @@ To connect to the VPN:
 
 ---
 
-## ⚠️ Backup and Security (For Admin)
+## Backup and Security (For Admin)
 
 * **SENSITIVE DATA:** The `openvpn-data/` folder contains the server's private keys. It should never be committed to Git (already in `.gitignore`).
 
